@@ -34,6 +34,7 @@
 )]
 
 use serde::de::{Deserialize, Deserializer, MapAccess, Visitor};
+use serde_json::map::Entry;
 use serde_json::{Map, Value};
 
 /// The key quick-xml gives an element's own text.
@@ -74,12 +75,14 @@ impl<'de> Visitor<'de> for ContentVisitor {
         let mut entries = Map::new();
         while let Some(key) = map.next_key::<String>()? {
             let Content(value) = map.next_value()?;
-            match entries.get_mut(&key) {
-                None => {
-                    entries.insert(key, value);
+            match entries.entry(key) {
+                Entry::Vacant(entry) => {
+                    entry.insert(value);
                 }
-                Some(Value::Array(repeats)) => repeats.push(value),
-                Some(first) => *first = Value::Array(vec![first.take(), value]),
+                Entry::Occupied(mut entry) => match entry.get_mut() {
+                    Value::Array(repeats) => repeats.push(value),
+                    first => *first = Value::Array(vec![first.take(), value]),
+                },
             }
         }
         if entries.len() == 1
