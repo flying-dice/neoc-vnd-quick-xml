@@ -102,3 +102,43 @@ fn utf8_and_encode_errors_carry_their_details() {
         }
     );
 }
+
+#[test]
+fn content_reads_text_and_refuses_what_is_neither_text_nor_an_element() {
+    use serde::Deserialize;
+    use sj::Value;
+
+    let Content(text) = Content::deserialize(Value::String("text".into())).unwrap();
+    assert_eq!(text, json!("text"));
+    let refused = Content::deserialize(Value::Bool(true)).err().unwrap();
+    assert!(
+        refused.to_string().contains("XML text or an XML element"),
+        "{refused}"
+    );
+}
+
+#[test]
+fn a_decode_error_reads_as_the_read_error_of_its_kind() {
+    use crate::api::ReadError;
+    for (decode, read) in [
+        (
+            DecodeError::Syntax { reason: "s".into() },
+            ReadError::Syntax { reason: "s".into() },
+        ),
+        (DecodeError::UnexpectedEof, ReadError::UnexpectedEof),
+        (
+            DecodeError::TooDeep { max_depth: 3 },
+            ReadError::TooDeep { max_depth: 3 },
+        ),
+        (
+            DecodeError::InvalidUtf8 { offset: 4 },
+            ReadError::InvalidUtf8 { offset: 4 },
+        ),
+        (
+            DecodeError::Unsupported { reason: "u".into() },
+            ReadError::Unsupported { reason: "u".into() },
+        ),
+    ] {
+        assert_eq!(ReadError::from(decode), read);
+    }
+}

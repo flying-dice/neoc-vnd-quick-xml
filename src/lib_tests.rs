@@ -269,8 +269,6 @@ fn what_xml_has_no_form_for_is_unsupported() {
             { n = math.huge },
             { co = coroutine.create(function() end) },
             cycle,
-            { [1.5] = "x" },
-            { [true] = "yes" },
         } do
             local text, err = quick_xml.encode(value)
             assert(text == nil and err.kind == "unsupported" and err.op == "quick_xml.encode", tostring(text))
@@ -279,7 +277,7 @@ fn what_xml_has_no_form_for_is_unsupported() {
         return out
         "#,
     );
-    assert_eq!(refused.len(), 9);
+    assert_eq!(refused.len(), 7);
     assert!(
         refused.iter().all(|reason| !reason.is_empty()),
         "{refused:#?}"
@@ -294,6 +292,9 @@ fn a_document_is_a_table_with_string_keys() {
         r#"return quick_xml.encode("text")"#,
         "return quick_xml.encode({ 1, 2, 3 })",
         "return quick_xml.encode({ 1, name = 'x' })",
+        r#"return quick_xml.encode({ [1.5] = "x" })"#,
+        r#"return quick_xml.encode({ [true] = "yes" })"#,
+        r#"return quick_xml.encode({ [math.huge] = "x" })"#,
         "return quick_xml.encode(42)",
         "return quick_xml.encode(nil)",
         "return quick_xml.encode(print)",
