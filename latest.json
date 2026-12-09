@@ -4,11 +4,11 @@
         "one NeoC version": "success", 
         "kit (linux/amd64)": "failure", 
         "kit (linux/arm64)": "failure", 
-        "spec (x86_64-apple-darwin)": "success", 
-        "spec (aarch64-apple-darwin)": "success"
+        "spec (aarch64-apple-darwin)": "success", 
+        "spec (x86_64-apple-darwin)": "success"
     }, 
-    "commit": "4a1c8460099bc248abd8f7e057114e2af018ccc0", 
-    "run_number": 3, 
+    "commit": "acfcc0d47eac1386f720ee55f597b5f7c14b2223", 
+    "run_number": 4, 
     "platforms": {
         "arm64": {
             "coverage": {
@@ -22,11 +22,12 @@
                 }
             }, 
             "timings": {
-                "decode_large": 16771.709000000003, 
-                "decode_small": 126.12849999999999, 
-                "encode_small": 87.43499999999999, 
-                "encode_large": 10648.176
-            }
+                "decode_large": 17067.563000000002, 
+                "decode_small": 125.957, 
+                "encode_small": 87.4005, 
+                "encode_large": 10902.841999999999
+            }, 
+            "fingerprint": "53d441995c740646624027bea014375af1958bbbd53038476e405d754895dd1f"
         }, 
         "amd64": {
             "coverage": {
@@ -40,15 +41,16 @@
                 }
             }, 
             "timings": {
-                "decode_large": 12256.963, 
-                "decode_small": 101.579, 
-                "encode_small": 60.86300000000001, 
-                "encode_large": 7190.9005
-            }
+                "decode_large": 12465.523, 
+                "decode_small": 102.86550000000001, 
+                "encode_small": 62.889999999999986, 
+                "encode_large": 7274.5325
+            }, 
+            "fingerprint": "7379725b25b3c815bfd8298adc04d226327d0bcfd024d08909978343daeb8c06"
         }
     }, 
-    "run_id": 48219551142, 
+    "run_id": 48281911302, 
     "status": "failure", 
-    "runtime": "0.3.0", 
-    "date": "2026-12-09T03:15:55Z"
+    "runtime": "0.3.1", 
+    "date": "2026-12-09T10:30:58Z"
 }
