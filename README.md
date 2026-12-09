@@ -117,7 +117,7 @@ Nothing is unpacked unless both downloads succeed and `shasum` prints `OK`. Alia
 by its library name, in the project's `neoc.json` (`{ "allow": ["quick_xml"] }`) or on the command line:
 `neoc run --allow quick_xml main.luau`. To read from or write to a `std:io` stream the script also needs `@neoc/io`
 (`--allow quick_xml,@neoc/io`). Don't commit `native/`. Native modules aren't supported on Windows.
-[NeoC's native-modules guide for v0.3.1](https://github.com/flying-dice/neoc/blob/v0.3.1/_docs/native-modules/neoc.md)
+[NeoC's native-modules guide for v0.3.2](https://github.com/flying-dice/neoc/blob/v0.3.2/_docs/native-modules/neoc.md)
 has the rest.
 
 The archive's declarations, now at `native/types/quick_xml.d.luau`, declare `require("quick_xml")` only, so luau-lsp
@@ -131,7 +131,7 @@ awk '{ print } $0 == "declare require: ((path: \"quick_xml\") -> quick_xml)" { p
 
 ## Release
 
-A release is NeoC's reusable [`native-module-release.yml@v0.3.1`](.github/workflows/release.yml): for Linux x86-64 and
+A release is NeoC's reusable [`native-module-release.yml@v0.3.2`](.github/workflows/release.yml): for Linux x86-64 and
 arm64 and macOS arm64 and x86-64 it builds the library, checks it with that release's neoc, packages
 `neoc-quick_xml-<version>-<target>.tar.gz` (the library, `types/quick_xml.d.luau`, `manifest.json`) and its `.sha256`,
 specs each unpacked archive, and on a tag `v<version>` (Cargo.toml's) attaches them to the GitHub release. Running
@@ -145,7 +145,7 @@ root. It builds what it tests and writes reports to `bench/out/`:
 
 ```sh
 kit() { docker run --rm -v "$PWD:/work" -v neoc-vnd-quick-xml-kit-cache:/cache -v "$LUTE:/usr/local/bin/lute:ro" -e LUTE=/usr/local/bin/lute \
-  ghcr.io/flying-dice/neoc-module-kit:0.3.1 "$@"; }   # LUTE: a Lute v1.0.0 release binary, for the Lute reference
+  ghcr.io/flying-dice/neoc-module-kit:0.3.2 "$@"; }   # LUTE: a Lute v1.0.0 release binary, for the Lute reference
 kit doctor --strict             # the pins and the DRY rules, as CI checks them; builds nothing
 kit spec                        # bench against the Lute reference, then every feature against the built library
 kit spec --coverage --no-bench  # feature coverage: 100% of src/ lines is the gate, through the features alone
@@ -174,9 +174,9 @@ clone), linked for Claude Code from `.claude/skills/`: [neoc-module-dev](.agents
 
 ## NeoC version
 
-This module builds against NeoC v0.3.1, pinned in four places that the kit refuses to see differ: `neoc-module` and
-`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.1"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.1`
-with `neoc: 0.3.1`), `release.yml` (`native-module-release.yml@v0.3.1` with `neoc: 0.3.1`) and the kit image (`:0.3.1`).
+This module builds against NeoC v0.3.2, pinned in four places that the kit refuses to see differ: `neoc-module` and
+`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.2"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.2`
+with `neoc: 0.3.2`), `release.yml` (`native-module-release.yml@v0.3.2` with `neoc: 0.3.2`) and the kit image (`:0.3.2`).
 To move to a newer NeoC, change all of them together and run `cargo update -p neoc-module -p neoc-module-spec`.
 
 ## Recovered from history
